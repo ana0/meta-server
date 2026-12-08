@@ -1,9 +1,11 @@
-import OffContract from "off-contracts/build/contracts/Off.json";
-import LifeformsContract from "lifeforms-contracts/build/contracts/Lifeforms2.json";
-import WildcardsContract from "wildcards-contracts/build/contracts/Wildcards.json";
-import MirrorsContract from "mirror-piece-contracts/build/contracts/MirrorPiece.json";
-import MemoryformsContract from "good-death-contracts/artifacts/contracts/Memoryforms.sol/Memoryforms.json";
-import CharonContract from "good-death-contracts/artifacts/contracts/Charon.sol/Charon.json";
+// ABIs of the deployed contracts, copied from the contract packages; see
+// src/abis/README.md.
+import OffContract from "../../abis/Off.json";
+import LifeformsContract from "../../abis/Lifeforms2.json";
+import WildcardsContract from "../../abis/Wildcards.json";
+import MirrorsContract from "../../abis/MirrorPiece.json";
+import MemoryformsContract from "../../abis/Memoryforms.json";
+import CharonContract from "../../abis/Charon.json";
 
 import { polygonWeb3, ethereumWeb3 } from "../web3";
 

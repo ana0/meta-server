@@ -23,6 +23,10 @@ const Burned = db.define("burned", {
   country: {
     type: DataTypes.STRING,
   },
+}, {
+  // The migration creates "burned"; without this Sequelize pluralises the
+  // model name and queries "burneds", which does not exist.
+  tableName: "burned",
 });
 
 export default Burned;

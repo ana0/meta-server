@@ -37,15 +37,21 @@ const generateAuth = async (user, tokenId, issuingTime, nonce) => {
 };
 
 const count = async (req, res) => {
-  const num = await Burned.max("tokenId");
-  return respondWithSuccess(
-    res,
-    {
-      count: num,
-    },
-    httpStatus.OK,
-    false
-  );
+  try {
+    const num = await Burned.max("tokenId");
+    return respondWithSuccess(
+      res,
+      {
+        count: num,
+      },
+      httpStatus.OK,
+      false
+    );
+  } catch (err) {
+    // Without this, a rejected query here is unhandled and kills the process.
+    console.log(err);
+    return respondWithError(res, { message: err.message });
+  }
 };
 
 const create = async (req, res) => {

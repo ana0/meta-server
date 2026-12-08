@@ -1,0 +1,1616 @@
+{
+  "list without token": {
+    "response": {
+      "status": 401,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "43",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"2b-Rih9aWYMb4GwzEPSZO5wMUAD4eU\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "error",
+        "message": "Unauthorized"
+      }
+    },
+    "ouraRequests": []
+  },
+  "list with wrong token": {
+    "response": {
+      "status": 401,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "43",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"2b-Rih9aWYMb4GwzEPSZO5wMUAD4eU\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "error",
+        "message": "Unauthorized"
+      }
+    },
+    "ouraRequests": []
+  },
+  "export without token": {
+    "response": {
+      "status": 401,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "43",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"2b-Rih9aWYMb4GwzEPSZO5wMUAD4eU\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "error",
+        "message": "Unauthorized"
+      }
+    },
+    "ouraRequests": []
+  },
+  "CORS preflight from tracking origin": {
+    "response": {
+      "status": 204,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "access-control-allow-headers": "Authorization,Content-Length,Content-Type,Origin,X-Auth-Token",
+        "access-control-allow-methods": "GET,PUT,POST,DELETE",
+        "access-control-allow-origin": "https://tracker.example.com",
+        "content-length": "0",
+        "vary": "Origin",
+        "x-powered-by": "Express"
+      },
+      "body": ""
+    },
+    "ouraRequests": []
+  },
+  "GET with tracking origin": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "access-control-allow-origin": "https://tracker.example.com",
+        "content-length": "15",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok"
+      }
+    },
+    "ouraRequests": []
+  },
+  "GET with tracking-origin lookalike": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "access-control-allow-origin": "https://eviltracker.example.com.attacker.example",
+        "content-length": "15",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok"
+      }
+    },
+    "ouraRequests": []
+  },
+  "list all": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "954",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"3ba-a0QVTo/yKlC8wHDpueVfVFvaa7M\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok",
+        "data": [
+          {
+            "id": 3,
+            "date": "2026-01-05",
+            "energy": 7,
+            "mood": 7,
+            "cognition": 8,
+            "libido": 6,
+            "sleep": 6,
+            "note": "",
+            "cycleDay": 5,
+            "isPeriodStart": false,
+            "lhResult": "peak",
+            "temperatureDeviation": -0.3,
+            "loggedAt": null,
+            "createdAt": "2025-06-01T00:00:00.000Z",
+            "updatedAt": "2025-06-01T00:00:00.000Z",
+            "computedCycleDay": 5
+          },
+          {
+            "id": 2,
+            "date": "2026-01-01",
+            "energy": 5,
+            "mood": 6,
+            "cognition": 5,
+            "libido": 4,
+            "sleep": 8,
+            "note": "synthetic, \"quoted\"\nsecond line",
+            "cycleDay": 1,
+            "isPeriodStart": true,
+            "lhResult": "low",
+            "temperatureDeviation": 0.12,
+            "loggedAt": "2026-01-01T08:30:00.000Z",
+            "createdAt": "2025-06-01T00:00:00.000Z",
+            "updatedAt": "2025-06-01T00:00:00.000Z",
+            "computedCycleDay": 1
+          },
+          {
+            "id": 1,
+            "date": "2025-12-20",
+            "energy": 4,
+            "mood": 5,
+            "cognition": 6,
+            "libido": 3,
+            "sleep": 7,
+            "note": null,
+            "cycleDay": null,
+            "isPeriodStart": false,
+            "lhResult": null,
+            "temperatureDeviation": null,
+            "loggedAt": null,
+            "createdAt": "2025-06-01T00:00:00.000Z",
+            "updatedAt": "2025-06-01T00:00:00.000Z",
+            "computedCycleDay": null
+          }
+        ]
+      }
+    },
+    "ouraRequests": []
+  },
+  "list from/to": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "954",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"3ba-a0QVTo/yKlC8wHDpueVfVFvaa7M\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok",
+        "data": [
+          {
+            "id": 3,
+            "date": "2026-01-05",
+            "energy": 7,
+            "mood": 7,
+            "cognition": 8,
+            "libido": 6,
+            "sleep": 6,
+            "note": "",
+            "cycleDay": 5,
+            "isPeriodStart": false,
+            "lhResult": "peak",
+            "temperatureDeviation": -0.3,
+            "loggedAt": null,
+            "createdAt": "2025-06-01T00:00:00.000Z",
+            "updatedAt": "2025-06-01T00:00:00.000Z",
+            "computedCycleDay": 5
+          },
+          {
+            "id": 2,
+            "date": "2026-01-01",
+            "energy": 5,
+            "mood": 6,
+            "cognition": 5,
+            "libido": 4,
+            "sleep": 8,
+            "note": "synthetic, \"quoted\"\nsecond line",
+            "cycleDay": 1,
+            "isPeriodStart": true,
+            "lhResult": "low",
+            "temperatureDeviation": 0.12,
+            "loggedAt": "2026-01-01T08:30:00.000Z",
+            "createdAt": "2025-06-01T00:00:00.000Z",
+            "updatedAt": "2025-06-01T00:00:00.000Z",
+            "computedCycleDay": 1
+          },
+          {
+            "id": 1,
+            "date": "2025-12-20",
+            "energy": 4,
+            "mood": 5,
+            "cognition": 6,
+            "libido": 3,
+            "sleep": 7,
+            "note": null,
+            "cycleDay": null,
+            "isPeriodStart": false,
+            "lhResult": null,
+            "temperatureDeviation": null,
+            "loggedAt": null,
+            "createdAt": "2025-06-01T00:00:00.000Z",
+            "updatedAt": "2025-06-01T00:00:00.000Z",
+            "computedCycleDay": null
+          }
+        ]
+      }
+    },
+    "ouraRequests": []
+  },
+  "list invalid date": {
+    "response": {
+      "status": 500,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "148",
+        "content-security-policy": "default-src 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Internal Server Error</pre>\n</body>\n</html>\n"
+    },
+    "ouraRequests": []
+  },
+  "upsert new entry": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "345",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"159-SHeZhlfzCa0zglVWd0jnXvoIa9g\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok",
+        "data": {
+          "id": 4,
+          "date": "2026-01-10",
+          "energy": 8,
+          "mood": 7,
+          "cognition": 9,
+          "libido": 5,
+          "sleep": 6,
+          "note": "synthetic",
+          "cycleDay": 10,
+          "isPeriodStart": false,
+          "lhResult": "high",
+          "temperatureDeviation": null,
+          "loggedAt": "2026-01-10T07:00:00.000Z",
+          "createdAt": "2026-01-15T12:00:00.000Z",
+          "updatedAt": "2026-01-15T12:00:00.000Z",
+          "computedCycleDay": 10
+        }
+      }
+    },
+    "ouraRequests": []
+  },
+  "upsert existing entry": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "314",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"13a-WiNx++WvsWdQn6XFDamoqGPr5pQ\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok",
+        "data": {
+          "id": 3,
+          "date": "2026-01-05",
+          "energy": 2,
+          "mood": 7,
+          "cognition": 8,
+          "libido": 6,
+          "sleep": 6,
+          "note": null,
+          "cycleDay": 5,
+          "isPeriodStart": false,
+          "lhResult": "peak",
+          "temperatureDeviation": -0.3,
+          "loggedAt": null,
+          "createdAt": "2025-06-01T00:00:00.000Z",
+          "updatedAt": "2026-01-15T12:00:00.000Z",
+          "computedCycleDay": 5
+        }
+      }
+    },
+    "ouraRequests": []
+  },
+  "upsert new period start": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "329",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"149-KQRwOXCls8vQBbvfO0rb4NC0Dl4\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok",
+        "data": {
+          "id": 6,
+          "date": "2026-01-12",
+          "energy": null,
+          "mood": null,
+          "cognition": null,
+          "libido": null,
+          "sleep": null,
+          "note": null,
+          "cycleDay": null,
+          "isPeriodStart": true,
+          "lhResult": null,
+          "temperatureDeviation": null,
+          "loggedAt": null,
+          "createdAt": "2026-01-15T12:00:00.000Z",
+          "updatedAt": "2026-01-15T12:00:00.000Z",
+          "computedCycleDay": 1
+        }
+      }
+    },
+    "ouraRequests": []
+  },
+  "upsert rejects temperatureDeviation (not in schema)": {
+    "response": {
+      "status": 500,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "148",
+        "content-security-policy": "default-src 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Internal Server Error</pre>\n</body>\n</html>\n"
+    },
+    "ouraRequests": []
+  },
+  "upsert score out of range": {
+    "response": {
+      "status": 500,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "148",
+        "content-security-policy": "default-src 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Internal Server Error</pre>\n</body>\n</html>\n"
+    },
+    "ouraRequests": []
+  },
+  "upsert bad lhResult": {
+    "response": {
+      "status": 500,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "148",
+        "content-security-policy": "default-src 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Internal Server Error</pre>\n</body>\n</html>\n"
+    },
+    "ouraRequests": []
+  },
+  "upsert missing date": {
+    "response": {
+      "status": 500,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "148",
+        "content-security-policy": "default-src 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Internal Server Error</pre>\n</body>\n</html>\n"
+    },
+    "ouraRequests": []
+  },
+  "list after upserts": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "1586",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"632-13DjBmg/JbPi2QRuAxBAX0vcoAU\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok",
+        "data": [
+          {
+            "id": 6,
+            "date": "2026-01-12",
+            "energy": null,
+            "mood": null,
+            "cognition": null,
+            "libido": null,
+            "sleep": null,
+            "note": null,
+            "cycleDay": null,
+            "isPeriodStart": true,
+            "lhResult": null,
+            "temperatureDeviation": null,
+            "loggedAt": null,
+            "createdAt": "2026-01-15T12:00:00.000Z",
+            "updatedAt": "2026-01-15T12:00:00.000Z",
+            "computedCycleDay": 1
+          },
+          {
+            "id": 4,
+            "date": "2026-01-10",
+            "energy": 8,
+            "mood": 7,
+            "cognition": 9,
+            "libido": 5,
+            "sleep": 6,
+            "note": "synthetic",
+            "cycleDay": 10,
+            "isPeriodStart": false,
+            "lhResult": "high",
+            "temperatureDeviation": null,
+            "loggedAt": "2026-01-10T07:00:00.000Z",
+            "createdAt": "2026-01-15T12:00:00.000Z",
+            "updatedAt": "2026-01-15T12:00:00.000Z",
+            "computedCycleDay": 10
+          },
+          {
+            "id": 3,
+            "date": "2026-01-05",
+            "energy": 2,
+            "mood": 7,
+            "cognition": 8,
+            "libido": 6,
+            "sleep": 6,
+            "note": null,
+            "cycleDay": 5,
+            "isPeriodStart": false,
+            "lhResult": "peak",
+            "temperatureDeviation": -0.3,
+            "loggedAt": null,
+            "createdAt": "2025-06-01T00:00:00.000Z",
+            "updatedAt": "2026-01-15T12:00:00.000Z",
+            "computedCycleDay": 5
+          },
+          {
+            "id": 2,
+            "date": "2026-01-01",
+            "energy": 5,
+            "mood": 6,
+            "cognition": 5,
+            "libido": 4,
+            "sleep": 8,
+            "note": "synthetic, \"quoted\"\nsecond line",
+            "cycleDay": 1,
+            "isPeriodStart": true,
+            "lhResult": "low",
+            "temperatureDeviation": 0.12,
+            "loggedAt": "2026-01-01T08:30:00.000Z",
+            "createdAt": "2025-06-01T00:00:00.000Z",
+            "updatedAt": "2025-06-01T00:00:00.000Z",
+            "computedCycleDay": 1
+          },
+          {
+            "id": 1,
+            "date": "2025-12-20",
+            "energy": 4,
+            "mood": 5,
+            "cognition": 6,
+            "libido": 3,
+            "sleep": 7,
+            "note": null,
+            "cycleDay": null,
+            "isPeriodStart": false,
+            "lhResult": null,
+            "temperatureDeviation": null,
+            "loggedAt": null,
+            "createdAt": "2025-06-01T00:00:00.000Z",
+            "updatedAt": "2025-06-01T00:00:00.000Z",
+            "computedCycleDay": null
+          }
+        ]
+      }
+    },
+    "ouraRequests": []
+  },
+  "export csv": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-disposition": "attachment; filename=\"entries.csv\"",
+        "content-length": "478",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "text/csv; charset=utf-8",
+        "etag": "W/\"1de-2TrneUHdg9OI3gb41AQ5ZlmXGNc\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "date,cycleDay,computedCycleDay,isPeriodStart,energy,mood,cognition,libido,sleep,lhResult,temperatureDeviation,loggedAt,note\n2025-12-20,,,false,4,5,6,3,7,,,,\n2026-01-01,1,1,true,5,6,5,4,8,low,0.12,Thu Jan 01 2026 08:30:00 GMT+0000 (Coordinated Universal Time),\"synthetic, \"\"quoted\"\"\nsecond line\"\n2026-01-05,5,5,false,2,7,8,6,6,peak,-0.3,,\n2026-01-10,10,10,false,8,7,9,5,6,high,,Sat Jan 10 2026 07:00:00 GMT+0000 (Coordinated Universal Time),synthetic\n2026-01-12,,1,true,,,,,,,,,\n"
+    },
+    "ouraRequests": []
+  },
+  "status not connected": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "42",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"2a-TriYADO1Ve//9csdngP9fX9szb8\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok",
+        "data": {
+          "connected": false
+        }
+      }
+    },
+    "ouraRequests": []
+  },
+  "sync not connected": {
+    "response": {
+      "status": 400,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "82",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"52-i1fFDVRh8kXHCNM14jfPPO+jsco\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "X-HTTP-Method-Override, Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "error",
+        "message": "Oura is not connected — click Connect Oura first."
+      }
+    },
+    "ouraRequests": []
+  },
+  "authorize-url unconfigured": {
+    "response": {
+      "status": 500,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "146",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"92-dV+f8J76an5wdRyrfZobxZ+TF2Y\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "error",
+        "message": "Oura OAuth is not configured (set TRACKING_OURA_CLIENT_ID, TRACKING_OURA_CLIENT_SECRET, TRACKING_OURA_REDIRECT_URI)"
+      }
+    },
+    "ouraRequests": []
+  },
+  "authorize-url": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "247",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "<MASKED>",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok",
+        "data": {
+          "url": "https://cloud.ouraring.com/oauth/authorize?response_type=code&client_id=test-client-id&redirect_uri=https%3A%2F%2Fapi.example.com%2Fapi%2Fentries%2Foura%2Fcallback&scope=daily&state=<STATE>"
+        }
+      }
+    },
+    "stateLooksRandom": true
+  },
+  "callback bad code": {
+    "response": {
+      "status": 302,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "61",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "text/plain; charset=utf-8",
+        "expect-ct": "max-age=0",
+        "location": "https://tracker.example.com/?oura=error",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "Found. Redirecting to https://tracker.example.com/?oura=error"
+    },
+    "ouraRequests": [
+      {
+        "method": "POST",
+        "path": "/oauth/token",
+        "query": {},
+        "contentType": "application/x-www-form-urlencoded",
+        "authorization": null,
+        "form": {
+          "grant_type": "authorization_code",
+          "code": "bad-code",
+          "redirect_uri": "https://api.example.com/api/entries/oura/callback",
+          "client_id": "test-client-id",
+          "client_secret": "test-client-secret"
+        }
+      }
+    ]
+  },
+  "callback good code": {
+    "response": {
+      "status": 302,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "65",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "text/plain; charset=utf-8",
+        "expect-ct": "max-age=0",
+        "location": "https://tracker.example.com/?oura=connected",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "Found. Redirecting to https://tracker.example.com/?oura=connected"
+    },
+    "ouraRequests": [
+      {
+        "method": "POST",
+        "path": "/oauth/token",
+        "query": {},
+        "contentType": "application/x-www-form-urlencoded",
+        "authorization": null,
+        "form": {
+          "grant_type": "authorization_code",
+          "code": "good-code",
+          "redirect_uri": "https://api.example.com/api/entries/oura/callback",
+          "client_id": "test-client-id",
+          "client_secret": "test-client-secret"
+        }
+      }
+    ]
+  },
+  "tokens after connect": [
+    {
+      "id": 1,
+      "accessToken": "access-1",
+      "refreshToken": "refresh-1",
+      "expiresAt": "2026-01-15T13:00:00.000Z",
+      "scope": "daily"
+    }
+  ],
+  "callback replayed state": {
+    "response": {
+      "status": 302,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "61",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "text/plain; charset=utf-8",
+        "expect-ct": "max-age=0",
+        "location": "https://tracker.example.com/?oura=error",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "Found. Redirecting to https://tracker.example.com/?oura=error"
+    },
+    "ouraRequests": []
+  },
+  "callback unknown state": {
+    "response": {
+      "status": 302,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "61",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "text/plain; charset=utf-8",
+        "expect-ct": "max-age=0",
+        "location": "https://tracker.example.com/?oura=error",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "Found. Redirecting to https://tracker.example.com/?oura=error"
+    },
+    "ouraRequests": []
+  },
+  "callback provider error": {
+    "response": {
+      "status": 302,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "61",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "text/plain; charset=utf-8",
+        "expect-ct": "max-age=0",
+        "location": "https://tracker.example.com/?oura=error",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "Found. Redirecting to https://tracker.example.com/?oura=error"
+    },
+    "ouraRequests": []
+  },
+  "callback missing params": {
+    "response": {
+      "status": 302,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "61",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "text/plain; charset=utf-8",
+        "expect-ct": "max-age=0",
+        "location": "https://tracker.example.com/?oura=error",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "Found. Redirecting to https://tracker.example.com/?oura=error"
+    },
+    "ouraRequests": []
+  },
+  "status connected": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "41",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"29-HpBBH6eMFqrnD9HFK1r0V/P1XyA\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok",
+        "data": {
+          "connected": true
+        }
+      }
+    },
+    "ouraRequests": []
+  },
+  "bare callback provider error": {
+    "response": {
+      "status": 502,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "51",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "text/html; charset=utf-8",
+        "etag": "W/\"33-q4McO5kJb+wQrtcfRYJnnZBZq1k\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "<h1>Oura connection failed</h1><p>access_denied</p>"
+    },
+    "ouraRequests": []
+  },
+  "bare callback error with markup": {
+    "response": {
+      "status": 502,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "47",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "text/html; charset=utf-8",
+        "etag": "W/\"2f-BTkajXUNxE/76W/vVjva3wr5miQ\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "<h1>Oura connection failed</h1><p><b>hi</b></p>"
+    },
+    "ouraRequests": []
+  },
+  "bare callback missing params": {
+    "response": {
+      "status": 502,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "59",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "text/html; charset=utf-8",
+        "etag": "W/\"3b-ngQMS5Uw9i2EVKw9he7yzT8u3Mo\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "<h1>Oura connection failed</h1><p>Missing code or state</p>"
+    },
+    "ouraRequests": []
+  },
+  "sync explicit range": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "86",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"56-YtmOUr7W77GPxzHF5a25fPJtxb0\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "X-HTTP-Method-Override, Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok",
+        "data": {
+          "updated": 2,
+          "skipped": 1,
+          "from": "2026-01-01",
+          "to": "2026-01-09"
+        }
+      }
+    },
+    "ouraRequests": [
+      {
+        "method": "GET",
+        "path": "/v2/usercollection/daily_readiness",
+        "query": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-09"
+        },
+        "contentType": null,
+        "authorization": "Bearer access-1"
+      }
+    ]
+  },
+  "sync default range": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "86",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"56-SBvjhFuCZViy3BRFCHK1adi0Nek\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "X-HTTP-Method-Override, Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok",
+        "data": {
+          "updated": 2,
+          "skipped": 1,
+          "from": "2025-12-16",
+          "to": "2026-01-15"
+        }
+      }
+    },
+    "ouraRequests": [
+      {
+        "method": "GET",
+        "path": "/v2/usercollection/daily_readiness",
+        "query": {
+          "start_date": "2025-12-16",
+          "end_date": "2026-01-15"
+        },
+        "contentType": null,
+        "authorization": "Bearer access-1"
+      }
+    ]
+  },
+  "sync invalid range": {
+    "response": {
+      "status": 500,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "148",
+        "content-security-policy": "default-src 'none'",
+        "content-type": "text/html; charset=utf-8",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "X-HTTP-Method-Override, Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Internal Server Error</pre>\n</body>\n</html>\n"
+    },
+    "ouraRequests": []
+  },
+  "sync token rejected, refreshed, retried": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "86",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"56-YtmOUr7W77GPxzHF5a25fPJtxb0\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "X-HTTP-Method-Override, Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok",
+        "data": {
+          "updated": 2,
+          "skipped": 1,
+          "from": "2026-01-01",
+          "to": "2026-01-09"
+        }
+      }
+    },
+    "ouraRequests": [
+      {
+        "method": "GET",
+        "path": "/v2/usercollection/daily_readiness",
+        "query": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-09"
+        },
+        "contentType": null,
+        "authorization": "Bearer access-1"
+      },
+      {
+        "method": "POST",
+        "path": "/oauth/token",
+        "query": {},
+        "contentType": "application/x-www-form-urlencoded",
+        "authorization": null,
+        "form": {
+          "grant_type": "refresh_token",
+          "refresh_token": "refresh-1",
+          "client_id": "test-client-id",
+          "client_secret": "test-client-secret"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/v2/usercollection/daily_readiness",
+        "query": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-09"
+        },
+        "contentType": null,
+        "authorization": "Bearer access-2"
+      }
+    ]
+  },
+  "tokens after refresh": [
+    {
+      "id": 1,
+      "accessToken": "access-2",
+      "refreshToken": "refresh-1",
+      "expiresAt": "2026-01-15T14:00:00.000Z",
+      "scope": "daily"
+    }
+  ],
+  "sync upstream error": {
+    "response": {
+      "status": 502,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "74",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"4a-VGbVoYdHibpBP2CDHP/JHMEzQkE\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "X-HTTP-Method-Override, Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "error",
+        "message": "Oura 500: {\"detail\":\"upstream trouble\"}"
+      }
+    },
+    "ouraRequests": [
+      {
+        "method": "GET",
+        "path": "/v2/usercollection/daily_readiness",
+        "query": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-09"
+        },
+        "contentType": null,
+        "authorization": "Bearer access-2"
+      }
+    ]
+  },
+  "sync refresh revoked": {
+    "response": {
+      "status": 502,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "143",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"8f-e0AyoALy6E/6Nfw50KSGXJe1nSs\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "X-HTTP-Method-Override, Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "error",
+        "message": "Oura authorization expired or was revoked — reconnect (Oura token endpoint 400: {\"error\":\"invalid_grant\"})"
+      }
+    },
+    "ouraRequests": [
+      {
+        "method": "GET",
+        "path": "/v2/usercollection/daily_readiness",
+        "query": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-09"
+        },
+        "contentType": null,
+        "authorization": "Bearer access-2"
+      },
+      {
+        "method": "POST",
+        "path": "/oauth/token",
+        "query": {},
+        "contentType": "application/x-www-form-urlencoded",
+        "authorization": null,
+        "form": {
+          "grant_type": "refresh_token",
+          "refresh_token": "refresh-1",
+          "client_id": "test-client-id",
+          "client_secret": "test-client-secret"
+        }
+      }
+    ]
+  },
+  "list after sync": {
+    "response": {
+      "status": 200,
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "content-length": "1894",
+        "content-security-policy": "default-src 'none';base-uri 'self';script-src 'self';style-src 'self';object-src 'self';img-src 'self' data:;font-src 'self';form-action 'self';connect-src 'self' off.supply *.off.supply lifeforms.supply *.lifeforms.supply",
+        "content-type": "application/json; charset=utf-8",
+        "etag": "W/\"766-+qSNak9Y8AakLzfIaiMAndlxhdo\"",
+        "expect-ct": "max-age=0",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin, Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0"
+      },
+      "body": {
+        "status": "ok",
+        "data": [
+          {
+            "id": 6,
+            "date": "2026-01-12",
+            "energy": null,
+            "mood": null,
+            "cognition": null,
+            "libido": null,
+            "sleep": null,
+            "note": null,
+            "cycleDay": null,
+            "isPeriodStart": true,
+            "lhResult": null,
+            "temperatureDeviation": null,
+            "loggedAt": null,
+            "createdAt": "2026-01-15T12:00:00.000Z",
+            "updatedAt": "2026-01-15T12:00:00.000Z",
+            "computedCycleDay": 1
+          },
+          {
+            "id": 4,
+            "date": "2026-01-10",
+            "energy": 8,
+            "mood": 7,
+            "cognition": 9,
+            "libido": 5,
+            "sleep": 6,
+            "note": "synthetic",
+            "cycleDay": 10,
+            "isPeriodStart": false,
+            "lhResult": "high",
+            "temperatureDeviation": null,
+            "loggedAt": "2026-01-10T07:00:00.000Z",
+            "createdAt": "2026-01-15T12:00:00.000Z",
+            "updatedAt": "2026-01-15T12:00:00.000Z",
+            "computedCycleDay": 10
+          },
+          {
+            "id": 7,
+            "date": "2026-01-07",
+            "energy": null,
+            "mood": null,
+            "cognition": null,
+            "libido": null,
+            "sleep": null,
+            "note": null,
+            "cycleDay": null,
+            "isPeriodStart": false,
+            "lhResult": null,
+            "temperatureDeviation": 0.4,
+            "loggedAt": null,
+            "createdAt": "2026-01-15T12:00:00.000Z",
+            "updatedAt": "2026-01-15T12:00:00.000Z",
+            "computedCycleDay": 7
+          },
+          {
+            "id": 3,
+            "date": "2026-01-05",
+            "energy": 2,
+            "mood": 7,
+            "cognition": 8,
+            "libido": 6,
+            "sleep": 6,
+            "note": null,
+            "cycleDay": 5,
+            "isPeriodStart": false,
+            "lhResult": "peak",
+            "temperatureDeviation": -0.25,
+            "loggedAt": null,
+            "createdAt": "2025-06-01T00:00:00.000Z",
+            "updatedAt": "2026-01-15T12:00:00.000Z",
+            "computedCycleDay": 5
+          },
+          {
+            "id": 2,
+            "date": "2026-01-01",
+            "energy": 5,
+            "mood": 6,
+            "cognition": 5,
+            "libido": 4,
+            "sleep": 8,
+            "note": "synthetic, \"quoted\"\nsecond line",
+            "cycleDay": 1,
+            "isPeriodStart": true,
+            "lhResult": "low",
+            "temperatureDeviation": 0.12,
+            "loggedAt": "2026-01-01T08:30:00.000Z",
+            "createdAt": "2025-06-01T00:00:00.000Z",
+            "updatedAt": "2025-06-01T00:00:00.000Z",
+            "computedCycleDay": 1
+          },
+          {
+            "id": 1,
+            "date": "2025-12-20",
+            "energy": 4,
+            "mood": 5,
+            "cognition": 6,
+            "libido": 3,
+            "sleep": 7,
+            "note": null,
+            "cycleDay": null,
+            "isPeriodStart": false,
+            "lhResult": null,
+            "temperatureDeviation": null,
+            "loggedAt": null,
+            "createdAt": "2025-06-01T00:00:00.000Z",
+            "updatedAt": "2025-06-01T00:00:00.000Z",
+            "computedCycleDay": null
+          }
+        ]
+      }
+    },
+    "ouraRequests": []
+  },
+  "entries": [
+    {
+      "id": 1,
+      "createdAt": "2025-06-01T00:00:00.000Z",
+      "updatedAt": "2025-06-01T00:00:00.000Z",
+      "date": "2025-12-20",
+      "energy": 4,
+      "mood": 5,
+      "cognition": 6,
+      "libido": 3,
+      "sleep": 7,
+      "note": null,
+      "cycleDay": null,
+      "isPeriodStart": false,
+      "lhResult": null,
+      "temperatureDeviation": null,
+      "loggedAt": null
+    },
+    {
+      "id": 2,
+      "createdAt": "2025-06-01T00:00:00.000Z",
+      "updatedAt": "2025-06-01T00:00:00.000Z",
+      "date": "2026-01-01",
+      "energy": 5,
+      "mood": 6,
+      "cognition": 5,
+      "libido": 4,
+      "sleep": 8,
+      "note": "synthetic, \"quoted\"\nsecond line",
+      "cycleDay": 1,
+      "isPeriodStart": true,
+      "lhResult": "low",
+      "temperatureDeviation": "0.12",
+      "loggedAt": "2026-01-01T08:30:00.000Z"
+    },
+    {
+      "id": 3,
+      "createdAt": "2025-06-01T00:00:00.000Z",
+      "updatedAt": "2026-01-15T12:00:00.000Z",
+      "date": "2026-01-05",
+      "energy": 2,
+      "mood": 7,
+      "cognition": 8,
+      "libido": 6,
+      "sleep": 6,
+      "note": null,
+      "cycleDay": 5,
+      "isPeriodStart": false,
+      "lhResult": "peak",
+      "temperatureDeviation": "-0.25",
+      "loggedAt": null
+    },
+    {
+      "id": 4,
+      "createdAt": "2026-01-15T12:00:00.000Z",
+      "updatedAt": "2026-01-15T12:00:00.000Z",
+      "date": "2026-01-10",
+      "energy": 8,
+      "mood": 7,
+      "cognition": 9,
+      "libido": 5,
+      "sleep": 6,
+      "note": "synthetic",
+      "cycleDay": 10,
+      "isPeriodStart": false,
+      "lhResult": "high",
+      "temperatureDeviation": null,
+      "loggedAt": "2026-01-10T07:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "createdAt": "2026-01-15T12:00:00.000Z",
+      "updatedAt": "2026-01-15T12:00:00.000Z",
+      "date": "2026-01-12",
+      "energy": null,
+      "mood": null,
+      "cognition": null,
+      "libido": null,
+      "sleep": null,
+      "note": null,
+      "cycleDay": null,
+      "isPeriodStart": true,
+      "lhResult": null,
+      "temperatureDeviation": null,
+      "loggedAt": null
+    },
+    {
+      "id": 7,
+      "createdAt": "2026-01-15T12:00:00.000Z",
+      "updatedAt": "2026-01-15T12:00:00.000Z",
+      "date": "2026-01-07",
+      "energy": null,
+      "mood": null,
+      "cognition": null,
+      "libido": null,
+      "sleep": null,
+      "note": null,
+      "cycleDay": null,
+      "isPeriodStart": false,
+      "lhResult": null,
+      "temperatureDeviation": "0.4",
+      "loggedAt": null
+    }
+  ]
+}

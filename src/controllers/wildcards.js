@@ -1,6 +1,7 @@
 import httpStatus from "http-status";
 
-import { ethereumWeb3, wildcardsController } from "../services/web3";
+import { wildcardsController } from "../services/web3";
+import { sign, recover } from "../services/web3compat";
 import { incrementInRedis } from "../services/redis";
 import { wildcardsNonceName } from "../services/nonce";
 import { getMessageHash } from "../services/contracts/wildcards";
@@ -10,8 +11,7 @@ import Mintcode from "../models/mintcode";
 
 const generateAuth = async (user, tokenId, nonce) => {
   const msg = await getMessageHash(user, tokenId, nonce);
-  return ethereumWeb3.eth.accounts.sign(msg, wildcardsController.privateKey)
-    .signature;
+  return sign(msg, wildcardsController.privateKey);
 };
 
 const create = async (req, res) => {
@@ -28,7 +28,7 @@ const create = async (req, res) => {
         httpStatus.UNPROCESSABLE_ENTITY
       );
     } else {
-      const user = ethereumWeb3.eth.accounts.recover(
+      const user = recover(
         req.body.mintcode,
         req.body.signature
       );

@@ -1,6 +1,7 @@
 import httpStatus from "http-status";
 
-import { polygonWeb3, offController } from "../services/web3";
+import { offController } from "../services/web3";
+import { sign } from "../services/web3compat";
 import { timestamp } from "../services/math";
 import { incrementInRedis } from "../services/redis";
 import { nonceName } from "../services/nonce";
@@ -33,7 +34,7 @@ const saveProspective = async ({ email, address, tokenId, country }) => {
 
 const generateAuth = async (user, tokenId, issuingTime, nonce) => {
   const msg = await getMessageHash(user, tokenId, issuingTime, nonce);
-  return polygonWeb3.eth.accounts.sign(msg, offController.privateKey).signature;
+  return sign(msg, offController.privateKey);
 };
 
 const count = async (req, res) => {

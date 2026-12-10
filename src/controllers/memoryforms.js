@@ -1,5 +1,4 @@
 import httpStatus from "http-status";
-import web3 from "web3";
 import { svg64 } from 'svg64';
 import * as base64json from 'base64json';
 
@@ -10,14 +9,15 @@ import {
   MemoryformLifeformBelongsToLifeform,
  } from "../database/associations";
  import { generateMemoriesSVG } from "../services/procGen";
- import { ethereumWeb3, memoryformsController } from "../services/web3";
+ import { memoryformsController } from "../services/web3";
+import { sign, soliditySha3 } from "../services/web3compat";
  import { getMessageHash } from "../services/contracts/memoryforms";
  import { incrementInRedis } from "../services/redis";
  import { memoryformsNonceName } from "../services/nonce";
 
 const generateAuth = async (metadata, address, nonce) => {
   const msg = await getMessageHash(metadata, address, nonce);
-  return ethereumWeb3.eth.accounts.sign(msg, memoryformsController.privateKey).signature;
+  return sign(msg, memoryformsController.privateKey);
 };
 
 const getJSON = async (address, svg, careP, mlifeforms) => {
@@ -52,7 +52,7 @@ const packageSVG = async (m, msg) => {
   const minuspatterns = m.carePatterns.filter((word) => {
     return word === 'Killer' || word === 'Forgetful'
   });
-  const seed = await web3.utils.soliditySha3(m.address, m.createdCount, m.killedCount, m.distributions)
+  const seed = await soliditySha3(m.address, m.createdCount, m.killedCount, m.distributions)
   const svg = generateMemoriesSVG(seed, interactions-minuspatterns.length+pluspatterns.length, msg);
   return svg;
 }

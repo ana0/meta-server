@@ -1,11 +1,11 @@
 import httpStatus from "http-status";
-import web3 from "web3";
 import { svg64 } from 'svg64';
 import * as base64json from 'base64json';
 
 import { respondWithSuccess, respondWithError } from "../helpers/respond";
 import { generateDeathSVG } from "../services/procGen";
-import { ethereumWeb3, charonController } from "../services/web3";
+import { charonController } from "../services/web3";
+import { sign, soliditySha3 } from "../services/web3compat";
 import Lifeform from "../models/lifeform";
 import { getMessageHash } from "../services/contracts/charon";
 import { incrementInRedis } from "../services/redis";
@@ -16,7 +16,7 @@ import {
 
 const generateAuth = async (metadata, address, nonce) => {
   const msg = await getMessageHash(metadata, address, nonce);
-  return ethereumWeb3.eth.accounts.sign(msg, charonController.privateKey).signature;
+  return sign(msg, charonController.privateKey);
 };
 
 const getJSON = async (svg, archetypes, tokenId, birth, msg) => {
@@ -49,7 +49,7 @@ const getJSON = async (svg, archetypes, tokenId, birth, msg) => {
 }
 
 const packageSVG = async (tokenId) => {
-  const seed = await web3.utils.soliditySha3(tokenId)
+  const seed = await soliditySha3(tokenId)
   const svg = generateDeathSVG(seed, tokenId);
   return svg;
 }

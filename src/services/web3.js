@@ -1,6 +1,10 @@
-import Web3 from "web3";
+// Chain access for the API and worker. This used web3.js 1.x; it now uses a
+// small JSON-RPC client and ethers-based ports of the web3 helpers (see
+// ./web3compat.js), with the same behaviour.
+import { createRpc } from "./rpc";
+import { privateKeyToAccount } from "./web3compat";
+
 const {
-  //ethereumNodeWs,
   polygonNode,
   ethereumNode,
   offControllerPrivateKey,
@@ -9,37 +13,31 @@ const {
   charonControllerPrivateKey,
 } = require("../config");
 
-//export const provider = new Web3.providers.WebsocketProvider(ethereumNodeWs);
-export const polygonProvider = new Web3.providers.HttpProvider(polygonNode);
+export const polygonRpc = createRpc(polygonNode);
 
-const polygonWeb3 = new Web3(polygonProvider);
-
-export const ethereumProvider = new Web3.providers.HttpProvider(ethereumNode);
-
-const ethereumWeb3 = new Web3(ethereumProvider);
+export const ethereumRpc = createRpc(ethereumNode);
 
 export async function checkConnection() {
-  const polygonTop = await polygonWeb3.eth.getBlock("latest");
-  const ethereumTop = await ethereumWeb3.eth.getBlock("latest");
-  return polygonTop.number && ethereumTop.number;
+  const polygonTop = await polygonRpc.request("eth_getBlockByNumber", [
+    "latest",
+    false,
+  ]);
+  const ethereumTop = await ethereumRpc.request("eth_getBlockByNumber", [
+    "latest",
+    false,
+  ]);
+  const toNumber = (n) => (n === null ? null : Number(BigInt(n)));
+  return toNumber(polygonTop.number) && toNumber(ethereumTop.number);
 }
 
-export const offController = polygonWeb3.eth.accounts.privateKeyToAccount(
-  offControllerPrivateKey
-);
+export const offController = privateKeyToAccount(offControllerPrivateKey);
 
-export const wildcardsController = ethereumWeb3.eth.accounts.privateKeyToAccount(
+export const wildcardsController = privateKeyToAccount(
   wildcardsControllerPrivateKey
 );
 
-export const memoryformsController = ethereumWeb3.eth.accounts.privateKeyToAccount(
+export const memoryformsController = privateKeyToAccount(
   memoryformsControllerPrivateKey
 );
 
-export const charonController = ethereumWeb3.eth.accounts.privateKeyToAccount(
-  charonControllerPrivateKey
-);
-
-export const { BN } = polygonWeb3.utils;
-
-export { polygonWeb3, ethereumWeb3 };
+export const charonController = privateKeyToAccount(charonControllerPrivateKey);

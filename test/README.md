@@ -49,6 +49,18 @@ Values that legitimately vary between runs are masked: random upload file
 names (and the ETag / Content-Length derived from them) and the mtime-based
 ETag / Last-Modified of static files.
 
+## web3 parity
+
+web3.js 1.x was replaced by `src/services/web3compat.js` (ports of the web3
+helpers on ethers v6 and @noble/curves), `src/services/rpc.js` (a JSON-RPC
+client that behaves like web3's HTTP provider) and `src/services/dispatch.js`.
+`web3compat.test.js` replays `fixtures/web3-parity.json`: about 5,000 inputs
+(valid, edge-case and malformed) with the results and error messages web3
+1.10.4 gave for them, covering soliditySha3, the address validators,
+hashMessage, sign, recover, privateKeyToAccount and contract ABI
+encoding/decoding. `tools/record-web3-parity.js` recorded it; it needs web3
+installed temporarily (see the file).
+
 ## Current behaviour worth knowing
 
 The golden files record behaviour as it is, including some that looks wrong.

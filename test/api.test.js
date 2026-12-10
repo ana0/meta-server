@@ -244,6 +244,10 @@ test("memoryforms", async () => {
   await run("PUT memoryform unknown", json("PUT", "/api/memoryforms", { address: "0x00000000000000000000000000000000c0ffee99", msg: "x", approve: true }));
   await run("PUT memoryform invalid", json("PUT", "/api/memoryforms", { address: ADDR.memoryformA }));
   await run("GET memoryform after message saved", q(ADDR.memoryformA));
+  // Non-BMP characters (emoji) go through svg64 into the signed, onchain image; the
+  // exact bytes must not change (svg64 2.1.0 encodes these differently from 2.0.0).
+  await run("PUT memoryform emoji message", json("PUT", "/api/memoryforms", { address: ADDR.memoryformB, msg: "goodbye 🌱 ❤️ café", approve: true }));
+  await run("GET memoryform svg emoji message", { ...q(ADDR.memoryformB, "&svg=true"), headers: { "accept-encoding": "gzip" } });
 });
 
 test("gooddeath", async () => {
@@ -257,6 +261,7 @@ test("gooddeath", async () => {
   await run("PUT gooddeath empty message", json("PUT", "/api/gooddeath", { tokenId: 5, address: ADDR.buyer, msg: "" }));
   await run("PUT gooddeath missing lifeform", json("PUT", "/api/gooddeath", { tokenId: 999, address: ADDR.buyer, msg: "x" }));
   await run("PUT gooddeath invalid", json("PUT", "/api/gooddeath", { tokenId: 7 }));
+  await run("PUT gooddeath emoji message", json("PUT", "/api/gooddeath", { tokenId: 5, address: ADDR.buyer, msg: "rest 🌙🕊️ 記憶" }));
 });
 
 test("lickworks", async () => {

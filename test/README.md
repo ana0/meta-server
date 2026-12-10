@@ -54,9 +54,15 @@ ETag / Last-Modified of static files.
 The golden files record behaviour as it is, including some that looks wrong.
 These are preserved on purpose, and fixing them is a separate decision:
 
-- `GET /api/buyers/count` crashes the API process: the `burned` model queries
-  table `burneds`, the migration creates `burned`, and the rejection is
-  unhandled. This case runs last.
+- `?svg=true` responses set `Content-Length` to the SVG's length in
+  characters, not bytes, so a message with non-ASCII text produces a malformed
+  response unless it is compressed (the compression middleware drops the
+  header; browsers always ask for gzip or br). The emoji case uses gzip.
+- Compression is negotiated: since compression 1.8, clients that accept `br`
+  get Brotli, others gzip.
+- `svg64` is pinned to exactly 2.0.0. Its output is embedded in signed, onchain
+  metadata, and 2.1.0 encodes characters outside the BMP (emoji) differently.
+  The emoji message cases guard this.
 - Validation failures, unknown routes and most errors return `500` with an
   HTML body: `errors()` from celebrate is registered before the routes, and
   `APIError` sets `code`, not `status`.

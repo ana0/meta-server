@@ -11,6 +11,13 @@ class OuraError extends Error {}
 // one-time Connect flow. Distinct from OuraError so the UI can prompt to connect
 // rather than show a generic upstream failure.
 class OuraNotConnectedError extends OuraError {}
+// Carries the HTTP status of a failed token-endpoint call.
+class OuraTokenError extends OuraError {
+  constructor(message, status) {
+    super(message);
+    this.status = status;
+  }
+}
 
 function getConfig() {
   const clientId = process.env.TRACKING_OURA_CLIENT_ID;
@@ -50,8 +57,9 @@ async function postToken(params) {
   });
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new OuraError(
-      `Oura token endpoint ${res.status}: ${text.slice(0, 200)}`
+    throw new OuraTokenError(
+      `Oura token endpoint ${res.status}: ${text.slice(0, 200)}`,
+      res.status
     );
   }
   return res.json();
@@ -104,9 +112,18 @@ async function refresh(row) {
       refresh_token: row.refreshToken,
     });
   } catch (err) {
-    throw new OuraError(
-      `Oura authorization expired or was revoked — reconnect (${err.message})`
-    );
+    // A 400/401 means Oura rejected the refresh token itself (already used,
+    // revoked, or issued to different client credentials). It can never work
+    // again, so drop it: status then reports "not connected" and the UI offers
+    // Connect Oura instead of a Sync button that keeps failing.
+    if (err instanceof OuraTokenError && (err.status === 400 || err.status === 401)) {
+      console.log(`Discarding rejected Oura token: ${err.message}`);
+      await row.destroy();
+      throw new OuraNotConnectedError(
+        "Oura authorization expired or was revoked — click Connect Oura to reconnect."
+      );
+    }
+    throw new OuraError(`Could not refresh Oura authorization (${err.message})`);
   }
   return persistToken(tokenResponse, row);
 }
